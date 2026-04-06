@@ -1,4 +1,4 @@
-import {Product} from '../models/ProductModel.js';
+import Product from '../models/ProductModel.js';
 
 // GET /api/products  — público, solo disponibles
 const getProducts = async (req, res) => {
@@ -130,7 +130,7 @@ const deleteProduct = async (req, res) => {
   }
 };
 
-module.exports = {
+export  {
   getProducts, getAllProducts, getProductById,
   createProduct, updateProduct, toggleAvailable, deleteProduct,
 };

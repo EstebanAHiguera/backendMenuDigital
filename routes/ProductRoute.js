@@ -7,22 +7,22 @@ import {
   updateProduct,
   toggleAvailable,
   deleteProduct,
-} from "../controllers/productController.js";
+} from "../controllers/ProductController.js";
 
 import auth from "../middlewares/auth.js";
 import upload from "../middlewares/upload.js";
 
-const router = express.Router();
+const productRouter = express.Router();
 
 // Públicas
-router.get("/", getProducts);
-router.get("/:id", getProductById);
+productRouter.get("/", getProducts);
+productRouter.get("/:id", getProductById);
 
 // Admin (protegidas)
-router.get("/admin/all", auth, getAllProducts);
-router.post("/admin", auth, upload.single("image"), createProduct);
-router.put("/admin/:id", auth, upload.single("image"), updateProduct);
-router.patch("/admin/:id/toggle", auth, toggleAvailable);
-router.delete("/admin/:id", auth, deleteProduct);
+productRouter.get("/admin/all", auth, getAllProducts);
+productRouter.post("/admin", auth, upload.single("image"), createProduct);
+productRouter.put("/admin/:id", auth, upload.single("image"), updateProduct);
+productRouter.patch("/admin/:id/toggle", auth, toggleAvailable);
+productRouter.delete("/admin/:id", auth, deleteProduct);
 
-export default router;
+export {productRouter};
